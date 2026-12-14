@@ -1,0 +1,13 @@
+#!/bin/bash
+# Runs the studio's hook of the same name from SHARED/SCRIPTS/githooks, the
+# only copy. This stub never changes; see that folder's README.
+hook=$(basename "$0")
+root=$(git rev-parse --show-toplevel) || exit 1
+# The shared repository holds the hooks itself; every other repo sits two
+# folders below the studio root, beside SHARED.
+for hooks in "$root/SCRIPTS/githooks" "$root/../../SHARED/SCRIPTS/githooks"; do
+  [ -x "$hooks/$hook" ] && exec "$hooks/$hook" "$@"
+done
+echo "$hook: the studio's shared hooks are missing (SHARED/SCRIPTS/githooks beside this repo), so this cannot be checked."
+echo "Or bypass with --no-verify"
+exit 1
